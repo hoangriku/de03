@@ -13,3 +13,5 @@ Mo http://localhost:8080/SanPham
 
 ## Deploy
 Push hoac merge vao nhanh main -> GitHub Actions build va goi Deploy Hook -> Render.
+## Docker
+docker compose up --build   (mo http://localhost:8080/SanPham)
