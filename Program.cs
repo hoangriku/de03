@@ -1,18 +1,21 @@
 using Microsoft.EntityFrameworkCore;
 using ShoppingWeb.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// 1. Đăng ký dịch vụ: PHẢI nằm trước builder.Build()
 builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<ShoppingDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
-// Chỉ chạy khi có biến InitDb=true (dùng trong Docker Compose)
+// 2. Seed dữ liệu (chỉ chạy khi InitDb=true, dùng trong Docker Compose)
 if (app.Configuration.GetValue<bool>("InitDb"))
 {
     using var scope = app.Services.CreateScope();
     var db = scope.ServiceProvider.GetRequiredService<ShoppingDbContext>();
-    for (var i = 0; i < 30; i++)          // chờ SQL Server khởi động
+    for (var i = 0; i < 30; i++)
     {
         try
         {
@@ -36,11 +39,10 @@ if (app.Configuration.GetValue<bool>("InitDb"))
     }
 }
 
-// Configure the HTTP request pipeline.
+// 3. Cấu hình pipeline (giữ nguyên như template)
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 

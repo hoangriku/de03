@@ -1,0 +1,20 @@
+@model IEnumerable<ShoppingWeb.Models.SanPham>
+@{ ViewData["Title"] = "Danh sách sản phẩm"; }
+
+<h1>Danh sách sản phẩm</h1>
+<table class="table">
+    <thead>
+        <tr><th>Mã</th><th>Tên</th><th>Giá</th><th>Danh mục</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Ma</td>
+                <td>@item.Ten</td>
+                <td>@item.Gia</td>
+                <td>@item.DanhMuc?.Ten</td>
+            </tr>
+        }
+    </tbody>
+</table>
