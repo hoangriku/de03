@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using ShoppingWeb.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -33,6 +35,7 @@ if (app.Configuration.GetValue<bool>("InitDb"))
         catch { Thread.Sleep(2000); }
     }
 }
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
