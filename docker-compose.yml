@@ -1,0 +1,22 @@
+services:
+  web:
+    build: .
+    image: hoangriku/de03:1.0
+    ports:
+      - "8080:10000"
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=db;Database=banhang;User Id=sa;Password=Passw0rd_123;TrustServerCertificate=True;"
+      InitDb: "true"
+    depends_on:
+      - db
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Passw0rd_123"
+    volumes:
+      - sqldata:/var/opt/mssql
+
+volumes:
+  sqldata:
